@@ -15,22 +15,22 @@ public class MongoConfig extends AbstractMongoClientConfiguration {
 
     // Inyectamos las variables.
     // La sintaxis es: "${NOMBRE_VARIABLE_EN_SPRING}"
-    @Value("${spring.data.mongodb.host}")
+    @Value("${spring.mongodb.host}")
     private String host;
 
-    @Value("${spring.data.mongodb.port}")
+    @Value("${spring.mongodb.port}")
     private int port;
 
-    @Value("${spring.data.mongodb.database}")
+    @Value("${spring.mongodb.database}")
     private String database;
 
-    @Value("${spring.data.mongodb.username}")
+    @Value("${spring.mongodb.username}")
     private String username;
 
-    @Value("${spring.data.mongodb.password}")
+    @Value("${spring.mongodb.password}")
     private String password;
 
-    @Value("${spring.data.mongodb.authentication-database}")
+    @Value("${spring.mongodb.authentication-database}")
     private String authDatabase;
 
     @Override
