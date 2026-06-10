@@ -3,6 +3,7 @@ package com.ecommerce.product_service.controller;
 import com.ecommerce.product_service.dto.ProductRequestDTO;
 import com.ecommerce.product_service.dto.ProductResponseDTO;
 import com.ecommerce.product_service.service.ProductService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProductResponseDTO createProduct(@RequestBody ProductRequestDTO productRequestDTO){
+    public ProductResponseDTO createProduct(@RequestBody @Valid ProductRequestDTO productRequestDTO){
         return productService.createProduct(productRequestDTO);
     }
 
@@ -42,7 +43,9 @@ public class ProductController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public ProductResponseDTO updateProduct(@RequestBody ProductRequestDTO productRequestDTO, @PathVariable String id){
+    public ProductResponseDTO updateProduct(@RequestBody @Valid ProductRequestDTO productRequestDTO,
+                                            @PathVariable String id){
+
         return productService.updateProduct(id, productRequestDTO);
     }
 

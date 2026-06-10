@@ -16,5 +16,5 @@ public interface ProductMapper {
     ProductResponseDTO toProductResponseDTO(Product product);
 
     @Mapping(target = "id", ignore = true)
-    void updatePorudctFromRequest(ProductRequestDTO productRequest, @MappingTarget Product product);
+    void updateProductFromRequest(ProductRequestDTO productRequest, @MappingTarget Product product);
 }
