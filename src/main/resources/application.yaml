@@ -1,3 +1,9 @@
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-stack: never
+
 spring:
   application:
     name: product-service
@@ -13,9 +19,3 @@ spring:
     username: ${MONGO_USERNAME}
     password: ${MONGO_PASSWORD}
     authentication-database: ${MONGO_AUTH_DB:admin}
-
-server:
-  port: 8080
-  error:
-    include-message: always
-    include-stack: never
